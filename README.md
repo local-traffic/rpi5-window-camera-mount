@@ -9,10 +9,8 @@ street.
 - The **camera** sits in a small box on a ball joint next to the case and looks out through the glass. You aim it by
   hand, about ±30° up/down and sideways, and friction holds it there.
 - A small **pad** is taped to the glass. The case slides down onto it and lifts off again, so the pad stays on the window.
-- **6 printed parts, no supports, PETG.** They snap together. The only screws are the 4 that hold the Pi.
+- **6 printed parts, printed without supports** They snap together. 
 
-> **Status: first release, not fully print-tested yet.** Print the [test parts](#2-print) first and please report how
-> they fit.
 
 ## 1. What you need
 
@@ -28,7 +26,6 @@ street.
 ## 2. Print
 
 The STLs in [`stl/`](stl/) are exported **in assembled position**, so turn each one onto the face below.
-The parts were laid out on a Prusa CORE One (0.4 mm nozzle, 0.15 mm layers, PETG), but nothing in them is printer-specific.
 
 | part | file | face on the bed |
 |---|---|---|
@@ -54,17 +51,9 @@ python3 tools/prusaslicer/plate.py stl/plate.json                 # all parts �
 python3 tools/prusaslicer/plate.py stl/plate.json --only Connector,CamHousing,CamLid -o stl/plates/test_fit.3mf
 ```
 
-## Good to know
-
-- The camera is mounted upside down, so rotate the image 180°: `rpicam-still --rotation 180`, or `hflip` + `vflip` in
-  libcamera / Picamera2.
-- For night use, turn off the Pi's LEDs in `config.txt`. Otherwise they shine through the cover and reflect in the glass.
-- Tilting the camera fully down **and** fully sideways at the same time can push the far corner of the lid against the glass.
-
 ## Changing the design
 
-The model and the print prep were made with **[Claude Code](https://claude.com/claude-code)**, driving two apps through
-MCP servers:
+By hand in [SolidCraft](https://solidcraft.io) or [Claude Code](https://claude.com/claude-code) or similar harnes with MCP servers.  
 
 - **[SolidCraft](https://solidcraft.io)** ([GitHub](https://github.com/tangency-labs/solidcraft)), an open-source
   parametric CAD app with a built-in MCP server. The model is [`rpi5_window_cam.solidcraft`](rpi5_window_cam.solidcraft):
@@ -88,9 +77,6 @@ To work on it the same way:
    (`python3 tools/prusaslicer/mcp.py`).
 5. Ask in plain words, e.g. *"set fit to 0.25 and re-export the STLs"* or *"arrange the connector and camera parts on a
    test plate"*. [`CLAUDE.md`](CLAUDE.md) gives Claude the model's coordinates, export rules and SolidCraft quirks.
-
-Without Claude Code, open the design in SolidCraft and change the parameters by hand, or start from the STLs in other
-CAD software.
 
 ```
 rpi5_window_cam.solidcraft   parametric model (all parts + Raspberry Pi reference models)
