@@ -23,3 +23,6 @@ tools/prusaslicer/.bridge-token
 
 # local Claude Code settings
 .claude/settings.local.json
+
+# local planning notes
+plan/
