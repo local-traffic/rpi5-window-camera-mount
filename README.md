@@ -1,7 +1,10 @@
 # Raspberry Pi 5 window camera mount
 
+Part of [local-traffic](https://github.com/local-traffic): [edge](https://github.com/local-traffic/edge) · [server](https://github.com/local-traffic/server) · [window mount](https://github.com/local-traffic/rpi5-window-camera-mount) · [dev-workspace](https://github.com/local-traffic/dev-workspace) · [localtraffic.live](https://localtraffic.live)
+
 A 3D-printable mount that sticks a **Raspberry Pi 5 + Camera Module 3** to the inside of a window, for watching the
-street.
+street. It holds the [local-traffic edge](https://github.com/local-traffic/edge) device, which counts the traffic and
+measures speed and noise.
 
 ![The mount on a window: the camera aims on a ball joint, and the unit lifts off a pad taped to the glass](anim/purpose.gif)
 
